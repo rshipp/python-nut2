@@ -22,7 +22,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
-import telnetlib
+import telnetlib3
 import logging
 
 
@@ -75,7 +75,7 @@ class PyNUTClient(object):
             try:
                 self._srv_handler.write(b"LOGOUT\n")
                 self._srv_handler.close()
-            except (telnetlib.socket.error, AttributeError):
+            except (telnetlib3.socket.error, AttributeError):
                 # The socket is already disconnected.
                 pass
 
@@ -94,7 +94,7 @@ class PyNUTClient(object):
         logging.debug("Connecting to host")
 
         try:
-            self._srv_handler = telnetlib.Telnet(self._host, self._port,
+            self._srv_handler = telnetlib3.Telnet(self._host, self._port,
                                                  timeout=self._timeout)
 
             if self._login is not None:
@@ -108,7 +108,7 @@ class PyNUTClient(object):
                 result = self._srv_handler.read_until(b"\n", self._timeout).decode('utf-8')
                 if not result == "OK\n":
                     raise PyNUTError(result.replace("\n", ""))
-        except telnetlib.socket.error:
+        except telnetlib3.socket.error:
             raise PyNUTError("Socket error.")
 
     def description(self, ups):
